@@ -1,0 +1,8 @@
+/* Final UI refinement: editorial contrast, mobile menu and reduced motion */
+:root{--final-gold:#d6b77a;--final-ivory:#f5ead7}
+.atelier-menu a{transition:color .25s ease,transform .25s ease;display:inline-block}
+.atelier-menu a:hover,.atelier-menu a:focus-visible{color:var(--final-gold);transform:translateX(8px)}
+.atelier-menu-launch:focus-visible,.atelier-menu a:focus-visible{outline:2px solid var(--final-gold);outline-offset:5px}
+footer a:hover,footer a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.atelier-menu-launch{top:72px;right:12px;padding:10px 12px}.atelier-menu{padding:90px 22px 30px;overflow-y:auto;align-items:flex-start}.atelier-menu a{line-height:1.25}}
+@media(prefers-reduced-motion:reduce){.atelier-menu,.atelier-menu a,.atelier-menu-launch .eye:before{transition:none!important}.atelier-trail *, .atelier-hero *{animation:none!important}}
