@@ -6,3 +6,4 @@
 *.txt
 !robots.txt
 *.md
+!fonts/dev-license.txt
