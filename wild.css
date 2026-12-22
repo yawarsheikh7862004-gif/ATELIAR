@@ -288,8 +288,7 @@ html body > .fab > .fb svg {fill:currentColor}
   }
   body :is(.g,.f,.tiles,.split,.booking-grid,.enquiry-form,.enquiry-options-grid,.nf-cols) > * {min-width:0}
   body main :is(h1,h2,h3,p), body .nf-cols a {overflow-wrap:anywhere}
-  /* Scroll-following jeep/smoke and lateral reveal can cause touch-scroll jitter. */
-  body .roam, body .puff {display:none!important}
+  /* Prevent lateral reveal from moving the mobile page; keep the original jeep and smoke visible. */
   html body .js .rv-l, html body .js .rv-r,
   html.js body .rv-l, html.js body .rv-r {transform:none!important}
   html body .hero .heroimage {transform:none!important;will-change:auto}

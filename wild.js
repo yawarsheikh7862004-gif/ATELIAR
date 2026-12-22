@@ -70,6 +70,17 @@
   }
 
 
+  // Public XML sitemap, visible alongside the regular footer links.
+  const publicFooter=document.querySelector('footer');
+  if(publicFooter&&!publicFooter.querySelector('a[href$="sitemap.xml"]')){
+    const sitemap=document.createElement('a');
+    sitemap.href='sitemap.xml';
+    sitemap.textContent='Sitemap (XML)';
+    const column=publicFooter.querySelector('.nf-cols > div:last-child');
+    if(!column)sitemap.className='footer-instagram';
+    (column||publicFooter.querySelector('.nf-top')||publicFooter).append(sitemap);
+  }
+
   // Zone-map links can be regenerated after load; preserve their query parameters.
   document.addEventListener('click', e=>{
     const a=e.target.closest('a[href]');
