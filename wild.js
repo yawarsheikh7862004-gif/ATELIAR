@@ -63,7 +63,7 @@
       if(indians&&foreigners)indians.setCustomValidity(Number(indians.value)+Number(foreigners.value)>0?'':'Please enter at least one guest.');
       if(!form.reportValidity())return;
       const lines=Array.from(new FormData(form)).filter(([,v])=>String(v).trim()!=='').map(([k,v])=>(fieldLabels[k]||k)+': '+v);
-      const msg=['Hello The Safari Atelier, I would like a safari quotation.',...lines].join('\n');
+      const msg=['Hello The Safari Atlier, I would like a safari quotation.',...lines].join('\n');
       location.href='https://wa.me/919602658904?text='+encodeURIComponent(msg);
     });
   });

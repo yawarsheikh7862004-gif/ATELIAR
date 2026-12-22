@@ -34,7 +34,7 @@
    phone.oninput();
    if(!form.reportValidity())return;
    const lines=[...new FormData(form)].filter(([,v])=>v).map(([key,val])=>key+': '+val.trim());
-   location.href='https://wa.me/919602658904?text='+encodeURIComponent(['Hello The Safari Atelier, please send me a safari quote.',...lines].join('\n'));
+   location.href='https://wa.me/919602658904?text='+encodeURIComponent(['Hello The Safari Atlier, please send me a safari quote.',...lines].join('\n'));
  };
 })();
 const visibilityObserver=new IntersectionObserver(entries=>{
