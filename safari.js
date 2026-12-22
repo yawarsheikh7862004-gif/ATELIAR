@@ -37,3 +37,9 @@ const visibilityObserver=new IntersectionObserver(entries=>{
  document.body.classList.toggle('form-visible',entries.some(entry=>entry.isIntersecting));
 });
 document.querySelectorAll('#quick,form.planner').forEach(form=>visibilityObserver.observe(form));
+const dock=document.createElement('div');
+dock.className='phone-dock';
+dock.innerHTML='<a href="tel:+919602658904">Call us</a><a href="https://wa.me/919602658904" aria-label="Chat on WhatsApp">WhatsApp</a>';
+const icon=document.querySelector('.fab .wa svg, a[href*="wa.me"] svg');
+if(icon)dock.lastElementChild.prepend(icon.cloneNode(true));
+document.body.append(dock);
