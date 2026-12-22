@@ -42,3 +42,7 @@ img{max-width:100%;height:auto}
 :focus-visible{outline:2px solid #c5a059;outline-offset:3px}
 @media(max-width:700px){.fab{right:12px;bottom:12px}.fab a,.fab button{width:46px;height:46px}.enq-wrap{padding-top:105px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal,.js .rv,.herotext>*{opacity:1!important;transform:none!important}}
+
+/* Fixed call action matching floating social controls */
+.fab .phone{background:#173f32;color:#fff}
+.fab .phone:focus-visible{outline:3px solid #f2d58a;outline-offset:3px}

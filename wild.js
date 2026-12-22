@@ -1,6 +1,6 @@
 (()=>{const L=[['Home','index'],['Ranthambore','ranthambore'],['Jhalana leopards','jhalana'],['Mukundra','mukundra-hills'],['Safari timings','index.html#shift'],['Facilitation fees','facilitation-fees'],['How booking works','how-booking-works'],['Enquiry','enquiry'],['Contact','contact-us']];
 const m=document.createElement('div');m.className='wm';m.innerHTML='<button class="mb">Close ✕</button>'+L.map(([n,u])=>`<a href="${u.includes('#')?u:u+'.html'}">${n}</a>`).join('');document.body.append(m);
-const b=document.createElement('button');b.className='mb';b.textContent='Menu 🐾';(document.querySelector('.topbar')||document.body).append(b);
+const b=document.createElement('button');b.className='mb atelier-menu-trigger';b.textContent='Menu 🐾';(document.querySelector('.topbar')||document.body).append(b);
 const t=o=>m.classList.toggle('on',o);b.onclick=()=>t(true);m.onclick=e=>{if(e.target.closest('a,button'))t(false)};addEventListener('keydown',e=>e.key=='Escape'&&t(false));
 document.querySelectorAll('form.wf').forEach(f=>{f.elements.date.min=new Date().toLocaleDateString('en-CA');f.onsubmit=e=>{e.preventDefault();const s='Safari enquiry\n'+[...new FormData(f)].filter(x=>x[1]).map(([k,v])=>k+': '+v).join('\n');location.href='https://wa.me/919602658904?text='+encodeURIComponent(s)}});
 const S={'October':['06:30–10:00','14:30–18:00'],'November–January':['07:00–10:30','14:00–17:30'],'February–March':['06:30–10:00','14:30–18:00'],'April–June':['06:00–09:30','15:00–18:30']},sel=document.getElementById('mo'),k=document.querySelector('.sk');
