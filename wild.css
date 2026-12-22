@@ -275,3 +275,75 @@ html body > .fab > .fb svg {fill:currentColor}
   html body > .fab > :is(.ig,.fb,.phone) {display:grid!important}
   html body > .fab > :is(.ig,.fb,.phone) svg {width:22px!important;height:22px!important}
 }
+
+/* Mobile stability: constrain the document, not intentional local carousels/tables. */
+@media (max-width:850px) {
+  html {width:100%;max-width:100%;overflow-x:hidden!important;overscroll-behavior-x:none}
+  body {width:100%;max-width:100%;margin-inline:0;overflow-x:hidden!important;overscroll-behavior-x:none}
+  @supports (overflow:clip) {
+    body {overflow-x:clip!important}
+  }
+  body main, body main > *, body .topbar, body footer {
+    min-width:0;max-width:100%;box-sizing:border-box
+  }
+  body :is(.g,.f,.tiles,.split,.booking-grid,.enquiry-form,.enquiry-options-grid,.nf-cols) > * {min-width:0}
+  body main :is(h1,h2,h3,p), body .nf-cols a {overflow-wrap:anywhere}
+  /* Scroll-following jeep/smoke and lateral reveal can cause touch-scroll jitter. */
+  body .roam, body .puff {display:none!important}
+  html body .js .rv-l, html body .js .rv-r,
+  html.js body .rv-l, html.js body .rv-r {transform:none!important}
+  html body .hero .heroimage {transform:none!important;will-change:auto}
+  html body .wh .sc img, html body .wh .sun {animation:none!important}
+  html body .wild-story img {transform:none!important}
+  html body .wild-story strong {transform:none!important;opacity:1!important}
+  /* Preserve horizontal swiping inside the navigation, tables and carousels. */
+  body :is(#site-navigation,.tb,.rate-scroll) {max-width:100%;overscroll-behavior-x:contain}
+}
+
+/* Compact home-page booking form only; optional preferences are expandable. */
+html body.home-expanded #quote {padding:clamp(20px,3.2vw,36px) clamp(12px,4vw,48px)}
+html body.home-expanded #quote > h2 {
+  font-size:clamp(28px,4.5vw,44px)!important;line-height:1.1!important;
+  margin:0 auto 16px;text-align:center;
+}
+html body.home-expanded #quote .home-compact-form {
+  width:100%;max-width:1080px;min-width:0;box-sizing:border-box;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;
+  align-items:end;
+}
+html body.home-expanded #quote .home-compact-form label {
+  display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;line-height:1.25;
+}
+html body.home-expanded #quote .home-compact-form :is(input,select,textarea) {
+  width:100%;min-width:0;max-width:100%;height:44px;min-height:44px;
+  margin:0;padding:8px 10px;font-size:16px;line-height:1.2;box-sizing:border-box;
+}
+html body.home-expanded #quote .home-compact-form textarea {height:64px;resize:vertical}
+html body.home-expanded #quote .home-form-options {
+  min-width:0;margin:0;padding:0;border:1px solid #97783d;border-radius:10px;
+  background:#fffaf0;color:#22160a;
+}
+html body.home-expanded #quote .home-form-options > summary {
+  padding:11px 13px;cursor:pointer;color:#22160a!important;font-size:14px;font-weight:700;
+}
+html body.home-expanded #quote .home-form-options-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;
+  padding:0 12px 12px;
+}
+html body.home-expanded #quote .home-compact-form > .w:last-child {text-align:center}
+html body.home-expanded #quote .home-compact-form > .w:last-child .mb {
+  width:min(100%,360px);min-height:44px;margin:0;padding:9px 16px;
+}
+html body.home-expanded #quote .home-compact-form > .w:last-child p {
+  font-size:12px;line-height:1.4;margin:7px auto 0;max-width:72ch;
+}
+@media(max-width:850px) {
+  html body.home-expanded #quote .home-compact-form,
+  html body.home-expanded #quote .home-form-options-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  html body.home-expanded #quote .home-compact-form label {font-size:12px}
+  html body.home-expanded #quote .home-compact-form :is(input,select,textarea) {padding:7px 8px}
+  html body.home-expanded #quote .home-form-options-grid {padding:0 9px 10px}
+  html body.home-expanded #quote > h2 {margin-bottom:12px}
+}

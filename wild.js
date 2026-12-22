@@ -46,12 +46,14 @@
     }
   }
   document.querySelectorAll('a[href]').forEach(enquiryLink);
+  // Use the exact Instagram link supplied by the owner, including its QR query.
+  document.querySelectorAll('a[href*="instagram.com/atelierthesafari"]').forEach(a=>{a.href='https://www.instagram.com/atelierthesafari/?utm_source=qr&r=nametag';});
   // Instagram is also reachable in the footer, including on mobile.
   const footer=document.querySelector('footer.nf .nf-top')||document.querySelector('footer');
   if(footer&&!footer.querySelector('a[href*="instagram.com/atelierthesafari"]')){
     const instagram=document.createElement('a');
     instagram.className='footer-instagram';
-    instagram.href='https://www.instagram.com/atelierthesafari/';
+    instagram.href='https://www.instagram.com/atelierthesafari/?utm_source=qr&r=nametag';
     instagram.target='_blank';instagram.rel='noopener';
     instagram.setAttribute('aria-label','Instagram @atelierthesafari');
     instagram.textContent='Instagram · @atelierthesafari';

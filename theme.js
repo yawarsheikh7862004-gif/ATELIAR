@@ -14,14 +14,43 @@ document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https
 $$('.fare-card,.faq-item,.editorial details,.nc-grid a,.tariff,.atlas article,form.planner,#quick,.legal-copy').forEach(e=>{e.classList.add('paper')});
 const f=document.querySelector('footer.nf');
 if(f)for(let i=0;i<22;i++)f.insertAdjacentHTML('beforeend',`<i class="firefly" style="left:${Math.random()*96}%;top:${Math.random()*96}%;animation-delay:-${Math.random()*7}s"></i>`);
-let ctx,osc,gain,on=true;
-const btn=document.createElement('button');btn.className='snd';document.body.append(btn);
-const label=()=>{btn.textContent=on?'🔊 Sound on':'🔇 Sound off';btn.setAttribute('aria-pressed',on);};label();
-const start=()=>{if(!ctx){ctx=new AudioContext();osc=ctx.createOscillator();osc.type='sawtooth';osc.frequency.value=45;const lp=ctx.createBiquadFilter();lp.frequency.value=260;gain=ctx.createGain();gain.gain.value=0;osc.connect(lp).connect(gain).connect(ctx.destination);osc.start();}ctx.resume();};
-['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(on)start();},{passive:true}));
-btn.onclick=()=>{on=!on;label();if(on){start();rev();}else if(ctx)gain.gain.setTargetAtTime(0,ctx.currentTime,.05);};
-let t;const rev=()=>{if(!ctx)return;const n=ctx.currentTime;gain.gain.setTargetAtTime(on?.12:0,n,.05);osc.frequency.setTargetAtTime(85,n,.1);clearTimeout(t);t=setTimeout(()=>{gain.gain.setTargetAtTime(0,ctx.currentTime,.25);osc.frequency.setTargetAtTime(45,ctx.currentTime,.2);},350);};
+let ctx,osc,gain,on=true,t,started=false;
+const btn=document.createElement('button');btn.className='snd';btn.type='button';document.body.append(btn);
+const label=()=>{btn.textContent=!on?'🔇 Sound off':ctx?.state==='running'?'🔊 Sound on':'🔊 Tap for sound';btn.setAttribute('aria-pressed',String(on&&ctx?.state==='running'));};
+const rev=()=>{
+ if(!on||!ctx||ctx.state!=='running')return;
+ const n=ctx.currentTime;
+ gain.gain.cancelScheduledValues(n);gain.gain.setTargetAtTime(.12,n,.05);
+ osc.frequency.setTargetAtTime(85,n,.1);clearTimeout(t);
+ t=setTimeout(()=>{if(!ctx)return;gain.gain.setTargetAtTime(0,ctx.currentTime,.25);osc.frequency.setTargetAtTime(45,ctx.currentTime,.2);},350);
+};
+const ready=()=>{label();if(on&&ctx?.state==='running'&&!started){started=true;rev();}};
+const start=()=>{
+ if(!on)return;
+ try{
+  if(!ctx){
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio){btn.textContent='Sound unavailable';btn.disabled=true;return;}
+   ctx=new Audio();osc=ctx.createOscillator();osc.type='sawtooth';osc.frequency.value=45;
+   const lp=ctx.createBiquadFilter();lp.frequency.value=260;
+   gain=ctx.createGain();gain.gain.value=0;
+   osc.connect(lp).connect(gain).connect(ctx.destination);osc.start();
+   ctx.addEventListener('statechange',ready);
+  }
+  if(ctx.state!=='running')ctx.resume().then(ready).catch(label);
+  ready();
+ }catch(_){label();}
+};
+const unlock=e=>{if(e.target===btn||!on||ctx?.state==='running')return;start();};
+['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+btn.onclick=()=>{
+ if(on&&ctx?.state!=='running'){start();return;}
+ on=!on;started=false;
+ if(on)start();else if(ctx){clearTimeout(t);gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setTargetAtTime(0,ctx.currentTime,.05);}
+ label();
+};
 addEventListener('scroll',rev,{passive:true});
+label();start(); // Try audible autoplay; browser may require a real user interaction.
 })();
 
 /* jeep roaming right > middle > left across the page */
