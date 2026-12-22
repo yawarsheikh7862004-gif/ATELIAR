@@ -103,3 +103,26 @@ body main header.front.hero{min-height:780px}
 footer .foot-lead a{overflow-wrap:anywhere}
 footer .foot-lead a[href^="tel:"]{font:24px/1.4 Georgia;color:#ebc88f}
 @media(max-width:600px){.foot-lead>div{min-width:0}.topbar .top-enquire small{font-size:9px}.front .herotext .actions{flex-wrap:wrap}}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+body,button,.footercols a,.foot-end,.front #quick label,.front #quick small,.front #quick a,.tariff table,.agency-note{font-family:Manrope,Arial,sans-serif!important}
+h1,h2,h3,.front #quick h2{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600}
+.topbar a.wordmark{padding:0!important;margin:0!important;line-height:0!important}
+.topbar a.wordmark img.identity,.foot-logo img.identity{display:block!important;width:144px!important;height:auto!important;max-height:none!important;border-radius:6px!important;object-fit:contain!important}
+footer .foot-logo img.identity{width:224px!important;margin-bottom:14px}
+footer .foot-lead small{font-size:12px;color:#e6d7b8}
+.owner{margin:0 auto;text-align:center;width:min(100%,380px)}
+.owner img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 14px 40px #10251e21}
+.owner figcaption{font:13px/1.6 Manrope,Arial;color:#284332;padding-top:16px}
+.home-founder .owner{max-width:230px}
+.home-founder .owner img{aspect-ratio:1;object-fit:cover;object-position:center 26%;border-radius:50%}
+.home-founder h3,.home-founder .eyebrow{display:none}
+.editorial-banner{background:linear-gradient(105deg,#f9efda,#e2e9dc)!important}
+.editorial-banner a{color:#3b5038!important}
+.legal-copy section{scroll-margin-top:100px}
+.editorial-split>div{min-width:0}
+.editorial-split .tariff{padding:16px!important}
+.editorial-split .tariff table{font-size:13px}
+.tariff td,.tariff th{overflow-wrap:anywhere}
+@media(max-width:1050px){.topbar a.wordmark img.identity{width:118px!important}}
+@media(max-width:620px){.editorial-split .tariff table{font-size:12px}.editorial-split .tariff{padding:10px!important}.topbar a.wordmark img.identity{width:108px!important}.front #quick label{min-width:0}.front #quick{grid-template-columns:repeat(2,minmax(0,1fr))}.front #quick select{font-size:14px}.front #quick label:has(input[type=date]){min-width:0}}

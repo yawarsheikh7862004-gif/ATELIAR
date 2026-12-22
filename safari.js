@@ -13,7 +13,8 @@
    fallback.querySelector('input').disabled=fallback.hidden;
    const vehicle=form.querySelector('[name="Vehicle"]');
    if(vehicle){
-     for(const opt of vehicle.options) opt.disabled=park.selectedIndex!==0&&/Canter|Premium/.test(opt.text);
+     for(const opt of vehicle.options) if(opt.text.startsWith("Canter")) opt.text="Canter";
+     for(const opt of vehicle.options) opt.disabled=park.selectedIndex===3?false:opt.text.includes("Cruiser")?park.selectedIndex!==2:opt.text.includes("Canter")?park.selectedIndex===1:false;
      if(vehicle.selectedOptions[0]?.disabled)vehicle.selectedIndex=0;
    }
  }
