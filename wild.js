@@ -1,6 +1,38 @@
 (() => {
   'use strict';
-  const L=[['Home','index.html'],['Ranthambore','ranthambore.html'],['Jhalana leopards','jhalana.html'],['Mukundra','mukundra-hills.html'],['Safari timings','index.html#shift'],['Facilitation fees','facilitation-fees.html'],['How booking works','how-booking-works.html'],['Enquiry','enquiry.html'],['Contact','contact-us.html']];
+  // Keep the proprietor spelling consistent, including pages with older HTML.
+  const correctName=value=>value.replace(/\b(?:Sohel|Sohael|Sohail|Suhail|Suhel)\s+Khan\b/gi,'Sohael Khan');
+  document.title=correctName(document.title);
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    if(node.parentElement&&!node.parentElement.closest('script,style,textarea,noscript')){
+      const corrected=correctName(node.nodeValue);
+      if(corrected!==node.nodeValue)node.nodeValue=corrected;
+    }
+  }
+  document.querySelectorAll('[alt],[title],[aria-label],meta[content]').forEach(el=>{
+    for(const attr of ['alt','title','aria-label','content']){
+      const value=el.getAttribute(attr);
+      if(value!==null&&correctName(value)!==value)el.setAttribute(attr,correctName(value));
+    }
+  });
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(el=>{
+    el.textContent=correctName(el.textContent);
+    try{
+      const data=JSON.parse(el.textContent);
+      const update=value=>{
+        if(!value||typeof value!=='object')return;
+        if(Array.isArray(value.sameAs)&&value.sameAs.some(link=>typeof link==='string'&&link.includes('instagram.com/atelierthesafari'))&&!value.sameAs.includes('https://www.facebook.com/share/1F6FUHR6Jr/')){
+          value.sameAs.push('https://www.facebook.com/share/1F6FUHR6Jr/');
+        }
+        Object.values(value).forEach(update);
+      };
+      update(data);
+      el.textContent=JSON.stringify(data);
+    }catch(_){}
+  });
+  const L=[['Home','index.html'],['Ranthambore','ranthambore.html'],['Jhalana leopards','jhalana.html'],['Mukundra','mukundra-hills.html'],['Safari timings','index.html#shift'],['Facilitation fees','facilitation-fees.html'],['How booking works','how-booking-works.html'],['Enquiry','enquiry.html'],['About us','about-us.html'],['Contact','contact-us.html']];
   // All shared header Enquire controls open the dedicated page.
   function enquiryLink(a) {
     const raw=a.getAttribute('href') || '';
@@ -25,6 +57,16 @@
     instagram.textContent='Instagram · @atelierthesafari';
     footer.append(instagram);
   }
+  if(footer&&!footer.querySelector('a[href*="facebook.com/"]')){
+    const facebook=document.createElement('a');
+    facebook.className='footer-instagram footer-facebook';
+    facebook.href="https://www.facebook.com/share/1F6FUHR6Jr/";
+    facebook.target='_blank';facebook.rel='noopener';
+    facebook.setAttribute('aria-label','The Safari Atlier on Facebook');
+    facebook.textContent='Facebook';
+    footer.append(facebook);
+  }
+
 
   // Zone-map links can be regenerated after load; preserve their query parameters.
   document.addEventListener('click', e=>{

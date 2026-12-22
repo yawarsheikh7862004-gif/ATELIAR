@@ -253,16 +253,25 @@ html body footer a.footer-instagram {
 }
 html body footer a.footer-instagram:hover {border-color:#e8c46a;color:#fff!important}
 @media(max-width:850px) {
-  /* Mobile already has a sticky Call/WhatsApp dock. Preserve it and float Call only. */
-  html body > .fab > :is(.ig,.wa,.top) {display:none!important}
+  /* Mobile: social and call controls above the separate sticky Call/WhatsApp dock. */
+  html body > .fab > :is(.wa,.top) {display:none!important}
   html body > .fab {
-    bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;
+    bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
     right:12px!important;width:46px!important;max-width:46px!important;
   }
-  html body > .fab > .phone {
+  html body > .fab > :is(.ig,.fb,.phone) {
     width:46px!important;height:46px!important;
     min-width:46px!important;min-height:46px!important;
     max-width:46px!important;max-height:46px!important;
     flex-basis:46px!important;
   }
+}
+
+/* Equal round buttons; keep the contact stack clear of the mobile sticky dock. */
+html body > .fab > .fb {background:#1877f2!important;color:#fff!important}
+html body > .fab > .fb svg {fill:currentColor}
+@media(max-width:850px) {
+  html body > .fab {gap:8px!important}
+  html body > .fab > :is(.ig,.fb,.phone) {display:grid!important}
+  html body > .fab > :is(.ig,.fb,.phone) svg {width:22px!important;height:22px!important}
 }
