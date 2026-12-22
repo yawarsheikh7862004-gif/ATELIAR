@@ -159,6 +159,5 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const drift=gsap.to(picture,{objectPosition:'54% 48%',duration:5,repeat:1,yoyo:true,ease:'sine.inOut'});
  document.querySelector('.scene-strip').addEventListener('click',()=>drift.kill());
  }
- const dock=document.querySelector('.fab');
- if(dock)gsap.from(dock.children,{opacity:0,x:40,duration:.6,stagger:.12,ease:'back.out(1.6)'});
+ // Floating controls stay fixed; no lateral entrance animation.
 }
