@@ -107,7 +107,7 @@ if(map){
   pins.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   panel.querySelector('small').textContent='ZONE '+String(i+1).padStart(2,'0');
   panel.querySelector('h3').textContent=stops[i];panel.querySelector('.notes').textContent=notes[i]+' Routes and sightings vary. Zone requests depend on permit availability.';
-  link.href='index.html?park=ranthambore&zone='+(i+1)+'#quote';link.textContent='Request zone '+(i+1)+' →';
+  link.href='enquiry.html?park=ranthambore&zone='+(i+1);link.textContent='Request zone '+(i+1)+' →';
   if(motion)gsap.fromTo(panel,{opacity:.3,y:12},{opacity:1,y:0,duration:.35,overwrite:true});
  }
  pins.forEach((b,i)=>b.onclick=()=>display(i));display(2);
