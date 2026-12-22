@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Atelier the Safari - static site generator.
+"""The Safari Atlier - static site generator.
 Edit CONFIG, run `python3 build.py`, upload the generated files to your host."""
 import os, json, datetime
 from PIL import Image, ImageDraw
 
 # ---------------- CONFIG (edit these) ----------------
-SITE = "https://www.atelierthesafari.com"   # <- your real domain, no trailing slash
-BRAND = "Atelier the Safari"
+SITE = "https://www.thesafariatlier.com"   # <- your real domain, no trailing slash
+BRAND = "The Safari Atlier"
 TAG = "Explore. Learn. Capture."
 PHONE = "+917339750472"; PHONE_SHOW = "+91-7339750472"
-EMAIL = "info@theranthamboretiger.com"
+EMAIL = "enquiry@thesafariatlier.com"
 ADDR = "Ranthambhor Road, near Hotel City Heart, Sawai Madhopur, Rajasthan 322001"
 GA_ID = ""   # e.g. "G-XXXXXXXXXX" to enable Google Analytics
 OUT = "dist"
@@ -82,7 +82,7 @@ d.rectangle([30, 30, 1170, 600], outline=GOLD, width=3)
 t = png_icon(300, f"{OUT}/_t.png"); os.remove(f"{OUT}/_t.png"); og.paste(t, (450, 120), t)
 d.text((600, 470), BRAND.upper(), fill=IV, anchor="mm"); d.text((600, 510), TAG + "  Ranthambore Safari Booking", fill=GOLD, anchor="mm")
 og.save(f"{OUT}/assets/og-image.jpg", quality=90)
-w("site.webmanifest", json.dumps({"name": BRAND, "short_name": "Atelier Safari", "start_url": "/", "display": "standalone",
+w("site.webmanifest", json.dumps({"name": BRAND, "short_name": "Safari Atlier", "start_url": "/", "display": "standalone",
     "background_color": IV, "theme_color": G, "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2))
 
@@ -219,7 +219,7 @@ faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,
 
 pages = {}
 # Home
-pages["index.html"] = page("index.html", "Ranthambore Jungle Safari Booking | Gypsy & Canter | Atelier the Safari",
+pages["index.html"] = page("index.html", "Ranthambore Jungle Safari Booking | Gypsy & Canter | The Safari Atlier",
  "Book a Ranthambore tiger safari with local experts in Sawai Madhopur. Gypsy and Canter bookings, zone guidance and photography-friendly tours. Explore. Learn. Capture.", "", f'''
 <section class="hero"><div class="wrap"><div><p class="tag">{TAG}</p><h1>Ranthambore jungle safari booking, planned by locals</h1>
 <p>We handle your Gypsy or Canter safari, choose the zone with the best chance of a tiger, and guide you from Sawai Madhopur to the park gate.</p>
@@ -278,8 +278,8 @@ pages["faq.html"] = page("faq.html", "Ranthambore Safari FAQ | Documents, Timing
  "Answers on Ranthambore safari documents, Gypsy vs Canter, zones, best time to visit, booking in advance and sighting chances.", "",
  f'<section><div class="wrap"><h1>Ranthambore safari FAQ</h1>{faq_html}</div></section>', [("FAQ", "/faq")], faq_ld)
 
-pages["contact.html"] = page("contact.html", "Contact Atelier the Safari | Ranthambore Safari Booking, Sawai Madhopur",
- "Call, WhatsApp or email Atelier the Safari in Sawai Madhopur to plan your Ranthambore safari.", "",
+pages["contact.html"] = page("contact.html", "Contact The Safari Atlier | Ranthambore Safari Booking, Sawai Madhopur",
+ "Call, WhatsApp or email The Safari Atlier in Sawai Madhopur to plan your Ranthambore safari.", "",
  f'''<section><div class="wrap split"><div><h1>Contact us</h1><p><strong>Phone / WhatsApp:</strong> <a href="tel:{PHONE}">{PHONE_SHOW}</a><br><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Address:</strong> {ADDR}</p>
 <a class="btn" href="/ranthambore-safari-booking">Send a booking enquiry</a></div><div>{FORM}</div></div></section>''', [("Contact", "/contact")])
 

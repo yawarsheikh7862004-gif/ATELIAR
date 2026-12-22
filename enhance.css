@@ -1,4 +1,4 @@
-/* Atelier v11 enhancements: motion, scroll polish, floating actions */
+/* Atlier v11 enhancements: motion, scroll polish, floating actions */
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 #scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#c5a059,#f1d9a0);z-index:60;pointer-events:none}
 .topbar{transition:background .35s,box-shadow .35s,padding .35s,transform .4s}
