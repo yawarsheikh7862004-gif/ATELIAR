@@ -14,6 +14,18 @@
     }
   }
   document.querySelectorAll('a[href]').forEach(enquiryLink);
+  // Instagram is also reachable in the footer, including on mobile.
+  const footer=document.querySelector('footer.nf .nf-top')||document.querySelector('footer');
+  if(footer&&!footer.querySelector('a[href*="instagram.com/atelierthesafari"]')){
+    const instagram=document.createElement('a');
+    instagram.className='footer-instagram';
+    instagram.href='https://www.instagram.com/atelierthesafari/';
+    instagram.target='_blank';instagram.rel='noopener';
+    instagram.setAttribute('aria-label','Instagram @atelierthesafari');
+    instagram.textContent='Instagram · @atelierthesafari';
+    footer.append(instagram);
+  }
+
   // Zone-map links can be regenerated after load; preserve their query parameters.
   document.addEventListener('click', e=>{
     const a=e.target.closest('a[href]');
